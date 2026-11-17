@@ -1,0 +1,22 @@
+{
+  "next_page": "#next_page",
+  "previous_page": "#previous_page",
+  "next_two_pages": "#next_two_pages",
+  "previous_two_pages": "#previous_two_pages",
+  "flow_home_page": "#flow_home_page",
+  "flow_unique_id": "sandbox",
+  "ng_comments": "",
+  "skip_to": {},
+  "subscriptions": [],
+  "globals": {
+    "pageview_flow_id": "sandbox",
+    "pageview_flow_type": "sandbox",
+    "pageview_flow_category": "sandbox",
+    "pageview_step_number": "1",
+    "pageview_category": "",
+    "pageview_page_id": "sandbox",
+    "remote_ip_country_code": "US",
+    "remote_ip_state": "NY",
+    "remote_ip_city": "New York"
+  }
+}

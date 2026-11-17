@@ -1,0 +1,20 @@
+.env
+dist/
+node_modules/
+.DS_Store
+
+# Links to the sot_pages clone, made by "pnpm link-sot"
+/postcss.config.js
+/.browserslistrc
+/eslint.config.mjs
+/.stylelintrc.js
+/.prettierrc.json
+/.prettierignore
+/tsconfig.json
+/.nvmrc
+
+# Pages of each user; "pnpm fork-page" makes them
+/pages/
+
+# Copies of sot_pages pages; "pnpm copy-page --force" makes them again
+/sot-copies/

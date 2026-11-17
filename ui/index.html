@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sot-page-sandbox</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2316161a'/%3E%3Cpath d='M4 5h8M4 8h5M4 11h8' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/app/app.css">
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('sandbox-theme') || 'system';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'system';
+      }
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="bar" id="bar"></header>
+      <div class="columns no-detail">
+        <aside class="rail" id="rail"></aside>
+        <main class="main">
+          <nav class="tabs" id="tabs"></nav>
+          <div class="view" id="view"></div>
+        </main>
+        <aside class="detail" id="detail"></aside>
+      </div>
+    </div>
+    <dialog id="dialog"></dialog>
+    <div class="toasts"></div>
+    <script type="module" src="/app/main.js"></script>
+  </body>
+</html>

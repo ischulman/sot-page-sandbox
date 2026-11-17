@@ -1,0 +1,13 @@
+{
+  "name": "sot-page-sandbox",
+  "private": true,
+  "description": "Run and build sot_pages pages outside the sot_pages repo, with the clone's own build setup",
+  "scripts": {
+    "link-sot": "node scripts/link-sot.js",
+    "copy-page": "node scripts/copy-page.js",
+    "fork-page": "node scripts/fork-page.js",
+    "start": "node scripts/run.js start",
+    "build": "node scripts/run.js build",
+    "ui": ". \"$(brew --prefix nvm)/nvm.sh\" && nvm use --silent && node ui/server.js"
+  }
+}
