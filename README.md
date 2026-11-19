@@ -80,6 +80,7 @@ Ctrl+C stops the UI and each dev server or build that it started.
 - The UI listens on `127.0.0.1` only. It never writes to the sot_pages clone.
   **Fetch** runs `git fetch` in the clone. It does not change files there.
 - `EDITOR_CMD` in `.env` sets the command of the editor button (default `code`).
+- **Theme** button (top bar): the theme (17 themes, from the agent-status skill), the text size (100 to 150 percent) and the font. The browser keeps the choice. The fonts in `ui/app/fonts/` use the SIL Open Font License 1.1. Each font has its license file in that folder.
 
 Each build writes a record and a log to `dist/.builds/`. The sot_pages tab
 keeps its data in `dist/.catalog.json` until the clone commit changes.

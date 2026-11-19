@@ -1,115 +1,3 @@
-/* ---------- tokens ---------- */
-:root,
-:root[data-theme='light'] {
-  --stage: #f6f5f2;
-  --surface: #ffffff;
-  --raised: #ffffff;
-  --sunken: #f1f0ec;
-  --rule: #e4e2dc;
-  --rule-strong: #d3d0c8;
-  --title: #16161a;
-  --text: #2b2b31;
-  --muted: #6c6b70;
-  --faint: #97959a;
-  --accent: #2f4bd6;
-  --accent-tint: #e8ecfd;
-  --on-accent: #ffffff;
-  --run: #17804f;
-  --run-tint: #e3f4ea;
-  --warn: #a35d00;
-  --warn-tint: #fbf0dc;
-  --fail: #c0332b;
-  --fail-tint: #fbe7e5;
-  --selected: #eceffd;
-  --mark: #2f4bd6;
-  --shadow: 0 1px 2px rgb(20 20 30 / 6%), 0 4px 16px rgb(20 20 30 / 5%);
-  --scrim: rgb(20 20 30 / 35%);
-  color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --stage: #121214;
-  --surface: #19191c;
-  --raised: #202024;
-  --sunken: #151517;
-  --rule: #2a2a2f;
-  --rule-strong: #3a3a41;
-  --title: #f3f3f5;
-  --text: #d9d9de;
-  --muted: #9a9aa3;
-  --faint: #6e6e77;
-  --accent: #8ea2ff;
-  --accent-tint: #252b4a;
-  --on-accent: #10121f;
-  --run: #4cc38a;
-  --run-tint: #17301f;
-  --warn: #e7a74a;
-  --warn-tint: #352812;
-  --fail: #ff7a70;
-  --fail-tint: #3a1b19;
-  --selected: #23263a;
-  --mark: #8ea2ff;
-  --shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 6px 20px rgb(0 0 0 / 25%);
-  --scrim: rgb(0 0 0 / 55%);
-  color-scheme: dark;
-}
-
-:root[data-theme='tokyo-night'] {
-  --stage: #16161e;
-  --surface: #1a1b26;
-  --raised: #1f2335;
-  --sunken: #15161e;
-  --rule: #292e42;
-  --rule-strong: #3b4261;
-  --title: #c0caf5;
-  --text: #a9b1d6;
-  --muted: #787c99;
-  --faint: #565f89;
-  --accent: #7aa2f7;
-  --accent-tint: #24304f;
-  --on-accent: #16161e;
-  --run: #9ece6a;
-  --run-tint: #243022;
-  --warn: #e0af68;
-  --warn-tint: #352d1e;
-  --fail: #f7768e;
-  --fail-tint: #3a2230;
-  --selected: #283457;
-  --mark: #bb9af7;
-  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 30%);
-  --scrim: rgb(0 0 0 / 55%);
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='system'] {
-    --stage: #121214;
-    --surface: #19191c;
-    --raised: #202024;
-    --sunken: #151517;
-    --rule: #2a2a2f;
-    --rule-strong: #3a3a41;
-    --title: #f3f3f5;
-    --text: #d9d9de;
-    --muted: #9a9aa3;
-    --faint: #6e6e77;
-    --accent: #8ea2ff;
-    --accent-tint: #252b4a;
-    --on-accent: #10121f;
-    --run: #4cc38a;
-    --run-tint: #17301f;
-    --warn: #e7a74a;
-    --warn-tint: #352812;
-    --fail: #ff7a70;
-    --fail-tint: #3a1b19;
-    --selected: #23263a;
-    --mark: #8ea2ff;
-    --shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 6px 20px rgb(0 0 0 / 25%);
-    --scrim: rgb(0 0 0 / 55%);
-    color-scheme: dark;
-  }
-}
-
 /* ---------- base ---------- */
 * {
   box-sizing: border-box;
@@ -124,7 +12,7 @@ body {
 body {
   background: var(--stage);
   color: var(--text);
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  font: 14px/1.45 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -149,7 +37,7 @@ a:hover {
 code,
 pre,
 textarea.code {
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-family: var(--mono);
   font-size: 12.5px;
 }
 
@@ -174,7 +62,7 @@ textarea.code {
 .shell {
   display: grid;
   grid-template-rows: 52px 1fr;
-  height: 100vh;
+  height: calc(100vh / var(--k, 1));
 }
 
 .bar {
@@ -421,7 +309,7 @@ kbd {
   border-bottom-width: 2px;
   border-radius: 4px;
   background: var(--raised);
-  font: 11px/16px ui-monospace, 'SF Mono', Menlo, monospace;
+  font: 11px/16px var(--mono);
   text-align: center;
   color: var(--muted);
 }
@@ -515,7 +403,7 @@ kbd {
 
 .facet__title {
   margin-bottom: 6px;
-  font: 600 11px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -678,7 +566,7 @@ kbd {
 }
 
 .label {
-  font: 600 11px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
@@ -771,7 +659,7 @@ kbd {
   background: var(--surface);
   border-bottom: 1px solid var(--rule);
   text-align: left;
-  font: 600 11px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1039,7 +927,7 @@ textarea.code {
 
 /* ---------- dialog, toast ---------- */
 dialog {
-  width: min(460px, calc(100vw - 32px));
+  width: min(460px, calc(100vw / var(--k, 1) - 32px));
   padding: 0;
   border: 1px solid var(--rule);
   border-radius: 14px;
@@ -1121,7 +1009,7 @@ dialog::backdrop {
     top: 52px;
     right: 0;
     bottom: 0;
-    width: min(430px, 100vw);
+    width: min(430px, calc(100vw / var(--k, 1)));
     z-index: 20;
     box-shadow: var(--shadow);
   }
@@ -1129,4 +1017,33 @@ dialog::backdrop {
   .columns.no-detail .detail {
     display: none;
   }
+}
+
+/* ---------- look box (look.js) ---------- */
+#look {
+  position: fixed;
+  inset: 56px 16px auto auto;
+  width: 260px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.look__row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.look__row + .look__row {
+  margin-top: 10px;
+}
+
+.look__row .select {
+  width: 100%;
 }

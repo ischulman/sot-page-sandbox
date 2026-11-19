@@ -52,13 +52,34 @@ function writeStore(key, value) {
   }
 }
 
-// ---------- theme ----------
+// ---------- look (theme, text size, font) ----------
 
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  writeStore('sandbox-theme', theme);
+// look.js applies the look. The box is outside #bar, because draw() replaces
+// the bar on each update and that would close an open box.
+function renderLook() {
+  const { THEMES, STEPS, FONTS, get } = window.sandboxLook;
+  const now = get();
+  const options = (rows, selected) => {
+    const groups = [...new Set(rows.map(row => row.group))];
+    return groups
+      .map(group => {
+        const items = rows
+          .filter(row => row.group === group)
+          .map(row => `<option value="${row.value}" ${row.value === selected ? 'selected' : ''}>${esc(row.label)}</option>`)
+          .join('');
+        return group ? `<optgroup label="${group}">${items}</optgroup>` : items;
+      })
+      .join('');
+  };
+  const row = (name, label, html) =>
+    `<label class="look__row"><span class="muted">${label}</span><select class="select" data-look="${name}">${html}</select></label>`;
+  document.querySelector('#look').innerHTML = [
+    row('theme', 'Theme', options(THEMES.map(([value, label, group]) => ({ value, label, group })), now.theme)),
+    row('size', 'Size', options(STEPS.map(step => ({ value: step, label: `${step}%`, group: '' })), now.size)),
+    row('font', 'Font', options(FONTS.map(font => ({ value: font.id, label: font.name, group: font.group })), now.font)),
+  ].join('');
 }
-applyTheme(readStore('sandbox-theme') || 'system');
+renderLook();
 
 // ---------- rendering ----------
 
@@ -112,7 +133,6 @@ function fetchMissingPageLog() {
 function renderBar() {
   const clone = state.clone;
   const running = [...state.jobs.values()].filter(job => job.status === 'running').length;
-  const theme = document.documentElement.dataset.theme;
   return `
     <span class="bar__mark">${icon('logo')}</span>
     <span class="bar__title">sot-page-sandbox</span>
@@ -126,16 +146,7 @@ function renderBar() {
     <span class="bar__spacer"></span>
     ${running ? `<span class="chip chip--accent"><span class="dot dot--accent"></span>${running} running</span>` : ''}
     <span class="chip" title="${state.live ? 'Live updates are on' : 'Reconnecting to the server'}"><span class="dot ${state.live ? 'dot--live' : 'dot--fail'}"></span>${state.live ? 'Live' : 'Offline'}</span>
-    <select class="select" data-theme-select aria-label="Theme">
-      ${[
-        ['system', 'System'],
-        ['light', 'Light'],
-        ['dark', 'Dark'],
-        ['tokyo-night', 'Tokyo Night'],
-      ]
-        .map(([value, label]) => `<option value="${value}" ${value === theme ? 'selected' : ''}>${label}</option>`)
-        .join('')}
-    </select>`;
+    <button class="select" popovertarget="look" title="Theme, text size and font">Theme</button>`;
 }
 
 function renderTabs() {
@@ -416,7 +427,7 @@ document.addEventListener('input', event => {
 });
 
 document.addEventListener('change', event => {
-  if (event.target.matches('[data-theme-select]')) applyTheme(event.target.value);
+  if (event.target.matches('[data-look]')) window.sandboxLook.set({ [event.target.dataset.look]: event.target.value });
 });
 
 document.addEventListener('submit', async event => {
