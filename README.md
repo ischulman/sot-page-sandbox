@@ -69,10 +69,13 @@ Ctrl+C stops the UI and each dev server or build that it started.
 | Settings | Edit `.env` and `flowrida.json`. See the clone status and fetch its remote. |
 
 - **Filters** (left column): kind, build result, brand, page type, downsell,
-  exit triggers, FCRA modal, SPM, payment methods, SPWC source, entry file,
+  exit triggers, FCRA modal, SPM, payment methods, payment selectors, SPWC source, entry file,
   and your tags. Values in one group combine with OR. Groups combine with AND.
 - **Facts** come from the page files on each read (`scripts/page-facts.js`),
   so they stay correct after you edit a page.
+  **Payment selectors** is `Component` when the page has `<ltv-payment-selectors>`
+  (SPWC injects the method selectors), `Loose` when the page has the
+  `<ltv-*-selector>` tags itself, and `None` otherwise.
 - **Detail panel** (right column): run behavior, build setup, source, last
   build with its log, links that open the page with an SPWC build, tags, and
   ERB values for the page.

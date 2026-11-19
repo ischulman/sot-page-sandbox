@@ -1,5 +1,5 @@
 // Right panel: the selected page or sot_pages catalog item.
-import { paymentLabel } from './facets.js';
+import { SELECTOR_LABELS, paymentLabel } from './facets.js';
 import { pageJobs, pageSubtitle, pageTitle } from './pages.js';
 import { ago, bytes, clock, duration, esc, icon } from './util.js';
 
@@ -15,6 +15,7 @@ function traitsSection(facts) {
         <dt>Downsell</dt><dd>${facts.downsell.present ? list(facts.downsell.triggers.length ? facts.downsell.triggers : ['yes']) : '<span class="muted">no</span>'}${facts.downsell.exitModalComponent ? '<span class="chip chip--small">exit modal component</span>' : ''}</dd>
         <dt>FCRA modal</dt><dd>${yes(facts.fcra)}</dd>
         <dt>SPM</dt><dd>${yes(facts.spm)}</dd>
+        <dt>Payment selectors</dt><dd>${esc(SELECTOR_LABELS[facts.paymentSelectors] || 'None')}${facts.paymentSelectors === 'component' ? ' <span class="muted">(ltv-payment-selectors)</span>' : ''}</dd>
         <dt>Payment methods</dt><dd>${list(facts.paymentMethods.map(paymentLabel))}</dd>
         <dt>SPWC source</dt><dd><span class="chip chip--small ${facts.spwc.source === 'stable' || facts.spwc.source === 'none' ? 'chip--plain' : 'chip--warn'}">${esc(facts.spwc.source)}</span>${facts.spwc.src ? `<span class="mono faint" style="font-size:11px;width:100%">${esc(facts.spwc.src)}</span>` : ''}</dd>
       </dl>

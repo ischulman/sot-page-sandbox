@@ -13,7 +13,7 @@ const os = require('os');
 const path = require('path');
 const util = require('util');
 const { spawn, execFile } = require('child_process');
-const { pageFacts } = require('../scripts/page-facts');
+const { pageFacts, FACTS_VERSION } = require('../scripts/page-facts');
 
 const ROOT = path.resolve(__dirname, '..');
 const APP_DIR = path.join(__dirname, 'app');
@@ -126,7 +126,7 @@ async function loadCatalog() {
   if (catalog.status === 'loading' || (catalog.status === 'ready' && catalog.head === head)) return;
 
   const cached = readJson(CATALOG_CACHE);
-  if (cached?.head === head && cached.sot === env.sot) {
+  if (cached?.head === head && cached.sot === env.sot && cached.factsVersion === FACTS_VERSION) {
     Object.assign(catalog, { status: 'ready', head, pages: cached.pages, progress: 1, error: null });
     return broadcast('catalog', catalogSummary());
   }
@@ -164,7 +164,7 @@ async function loadCatalog() {
 
   Object.assign(catalog, { status: 'ready', pages, progress: 1 });
   fs.mkdirSync(path.dirname(CATALOG_CACHE), { recursive: true });
-  fs.writeFileSync(CATALOG_CACHE, JSON.stringify({ head, sot: env.sot, pages }));
+  fs.writeFileSync(CATALOG_CACHE, JSON.stringify({ head, sot: env.sot, factsVersion: FACTS_VERSION, pages }));
   broadcast('catalog', catalogSummary());
 }
 

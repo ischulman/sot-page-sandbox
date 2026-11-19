@@ -11,6 +11,8 @@ export function traitChips(facts, { compact = false } = {}) {
   }
   if (facts.fcra) chips.push('<span class="chip chip--plain chip--small">FCRA</span>');
   if (facts.spm) chips.push('<span class="chip chip--plain chip--small">SPM</span>');
+  if (facts.paymentSelectors === 'component') chips.push('<span class="chip chip--plain chip--small" title="The page has ltv-payment-selectors. SPWC injects the method selectors.">payment-selectors</span>');
+  if (facts.paymentSelectors === 'loose') chips.push('<span class="chip chip--small" title="The page has the ltv-*-selector tags itself">loose selectors</span>');
   if (facts.paymentMethods?.length) {
     const labels = facts.paymentMethods.map(paymentLabel);
     chips.push(

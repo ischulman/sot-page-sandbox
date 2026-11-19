@@ -11,6 +11,8 @@ export const PAYMENT_LABELS = {
   freemium: 'Freemium',
 };
 
+export const SELECTOR_LABELS = { component: 'Component', loose: 'Loose', none: 'None' };
+
 export const paymentLabel = method => PAYMENT_LABELS[method] || method;
 
 export function pageTypeOf(item) {
@@ -39,6 +41,11 @@ export const GROUPS = [
     key: 'payment',
     title: 'Payment methods',
     values: item => (item.facts.paymentMethods?.length ? item.facts.paymentMethods.map(paymentLabel) : ['None']),
+  },
+  {
+    key: 'selectors',
+    title: 'Payment selectors',
+    values: item => [SELECTOR_LABELS[item.facts.paymentSelectors] || 'None'],
   },
   { key: 'spwc', title: 'SPWC source', values: item => [item.facts.spwc?.source || 'none'] },
   { key: 'variant', title: 'Entry file', values: item => [item.facts.variant || '–'] },

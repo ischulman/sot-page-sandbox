@@ -6,6 +6,10 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+// Change this number when pageFacts gets a new field. The UI then reads the
+// catalog cache again.
+const FACTS_VERSION = 2;
+
 const EXIT_TRIGGERS = ['onBack', 'onBreakingPane', 'onIdle', 'onBlur', 'onUnload'];
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git']);
 
@@ -55,6 +59,9 @@ function pageFacts(dir) {
     },
     fcra: /fcra-modal/i.test(html) || /fcra-modal/i.test(allJs),
     spm: allJs.includes('@sot/subscription-plans-manager'),
+    // 'component': the page has <ltv-payment-selectors>, and SPWC injects the
+    // method selectors. 'loose': the page has <ltv-*-selector> tags itself.
+    paymentSelectors: /<ltv-payment-selectors\b/.test(html) ? 'component' : /<ltv-[a-z-]+-selector\b/.test(html) ? 'loose' : 'none',
     paymentMethods: unique([...html.matchAll(/<ltv-([a-z-]+)-submitter\b/g)].map(match => match[1])),
     spwc: { source: spwcSource(spwcSrc), src: spwcSrc },
     bootstrap: unique([
@@ -88,4 +95,4 @@ function localPlans(dir) {
   return null;
 }
 
-module.exports = { pageFacts, spwcSource, localPlans };
+module.exports = { pageFacts, spwcSource, localPlans, FACTS_VERSION };
