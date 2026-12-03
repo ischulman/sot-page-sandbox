@@ -3,8 +3,9 @@
 // main.js shows the controls and calls window.sandboxLook.set().
 (() => {
   // Each theme has a token block in themes.css. 'system' follows the OS.
+  // The third value is the group label of the theme list in the box.
   const THEMES = [
-    ['system', 'System', ''],
+    ['system', 'System', 'Automatic'],
     ['light', 'Light', 'Light'],
     ['gruvbox-light', 'Gruvbox Light', 'Light'],
     ['latte', 'Latte', 'Light'],
@@ -22,6 +23,22 @@
     ['acid', 'Acid', 'Dark'],
     ['redline', 'Redline', 'Dark'],
     ['cobalt', 'Cobalt', 'Dark'],
+    ['cotton-cloud', 'Cotton Cloud', 'Pastel'],
+    ['apricot', 'Apricot', 'Pastel'],
+    ['seafoam', 'Seafoam', 'Pastel'],
+    ['bubblegum', 'Bubblegum', 'Pastel'],
+    ['twilight', 'Twilight', 'Pastel'],
+    ['lagoon', 'Lagoon', 'Pastel'],
+    ['sorbet-pop', 'Sorbet Pop', 'Vivid pastel'],
+    ['lagoon-citrus', 'Lagoon Citrus', 'Vivid pastel'],
+    ['lavender-voltage', 'Lavender Voltage', 'Vivid pastel'],
+    ['peach-cobalt', 'Peach Cobalt', 'Vivid pastel'],
+    ['mint-flamingo', 'Mint Flamingo', 'Vivid pastel'],
+    ['lemon-grape', 'Lemon Grape', 'Vivid pastel'],
+    ['coral-reef', 'Coral Reef', 'Vivid pastel'],
+    ['berry-sky', 'Berry Sky', 'Vivid pastel'],
+    ['matcha-tangerine', 'Matcha Tangerine', 'Vivid pastel'],
+    ['aurora', 'Aurora', 'Vivid pastel'],
   ];
   const STEPS = [100, 110, 120, 135, 150];
   // The zoom never makes the layout narrower than this width (px).

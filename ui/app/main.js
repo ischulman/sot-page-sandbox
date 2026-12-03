@@ -56,30 +56,91 @@ function writeStore(key, value) {
 
 // look.js applies the look. The box is outside #bar, because draw() replaces
 // the bar on each update and that would close an open box.
+// The box: a head, the text setting (5 sizes and the font), then the theme
+// list in groups. The box stays open while you try themes. Only the theme
+// list scrolls, so the text setting stays in view in a low window.
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
 function renderLook() {
-  const { THEMES, STEPS, FONTS, get } = window.sandboxLook;
-  const now = get();
-  const options = (rows, selected) => {
-    const groups = [...new Set(rows.map(row => row.group))];
-    return groups
-      .map(group => {
-        const items = rows
-          .filter(row => row.group === group)
-          .map(row => `<option value="${row.value}" ${row.value === selected ? 'selected' : ''}>${esc(row.label)}</option>`)
-          .join('');
-        return group ? `<optgroup label="${group}">${items}</optgroup>` : items;
-      })
-      .join('');
-  };
-  const row = (name, label, html) =>
-    `<label class="look__row"><span class="muted">${label}</span><select class="select" data-look="${name}">${html}</select></label>`;
-  document.querySelector('#look').innerHTML = [
-    row('theme', 'Theme', options(THEMES.map(([value, label, group]) => ({ value, label, group })), now.theme)),
-    row('size', 'Size', options(STEPS.map(step => ({ value: step, label: `${step}%`, group: '' })), now.size)),
-    row('font', 'Font', options(FONTS.map(font => ({ value: font.id, label: font.name, group: font.group })), now.font)),
-  ].join('');
+  const { THEMES, STEPS, FONTS } = window.sandboxLook;
+  const options = FONTS.map(font => font.group)
+    .filter((group, i, all) => all.indexOf(group) === i)
+    .map(group => {
+      const items = FONTS.filter(font => font.group === group)
+        .map(font => `<option value="${font.id}">${esc(font.name)}</option>`)
+        .join('');
+      return group ? `<optgroup label="${group}">${items}</optgroup>` : items;
+    })
+    .join('');
+  // A sample has the colors of its theme: themes.css matches [data-theme] on any element.
+  const sample = id => `<span class="look__sample" data-theme="${id}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+  const themes = THEMES.map(
+    ([id, name, group], i) =>
+      `${group !== THEMES[i - 1]?.[2] ? `<span class="look__group">${group}</span>` : ''}
+      <button type="button" class="look__theme" data-look-theme="${id}" aria-pressed="false"
+        ${id === 'system' ? 'title="Light or Dark, as the computer is set"' : ''}>${sample(id)}<span class="look__name">${esc(name)}</span></button>`,
+  ).join('');
+  document.querySelector('#look').innerHTML = `
+    <div class="look__head"><span class="look__label">Look</span><span class="muted">Close with <kbd>Esc</kbd></span></div>
+    <div class="look__text">
+      <div class="look__row"><span class="look__label">Text size</span>
+        <span class="look__sizes" role="group" aria-label="Text size">${STEPS.map(step => `<button type="button" data-look-size="${step}" aria-pressed="false">${step}%</button>`).join('')}</span></div>
+      <label class="look__row"><span class="look__label">Font</span><select class="select" data-look="font">${options}</select></label>
+    </div>
+    <div class="look__themes" role="group" aria-label="Theme"><span class="look__label">Theme</span><div class="look__list">${themes}</div></div>`;
+  updateLook();
 }
+
+// Marks the choices in the box. It does not rebuild the box, so the focus stays.
+function updateLook() {
+  const box = document.querySelector('#look');
+  const now = window.sandboxLook.get();
+  for (const button of box.querySelectorAll('[data-look-theme]')) button.setAttribute('aria-pressed', String(button.dataset.lookTheme === now.theme));
+  for (const button of box.querySelectorAll('[data-look-size]')) button.setAttribute('aria-pressed', String(Number(button.dataset.lookSize) === now.size));
+  box.querySelector('[data-look-theme="system"] .look__sample').dataset.theme = systemDark.matches ? 'dark' : 'light';
+  box.querySelector('[data-look="font"]').value = now.font;
+}
+
+function setLook(change) {
+  window.sandboxLook.set(change);
+  updateLook();
+}
+
+// An arrow key on a theme goes to the theme above, below, before or after it.
+// Home and End go to the first and the last theme. The theme shows at once.
+function lookArrow(event) {
+  const from = event.target.closest('[data-look-theme]');
+  const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+  if (!from || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !keys.includes(event.key)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const rows = [...event.currentTarget.querySelectorAll('[data-look-theme]')].map(el => ({ el, box: el.getBoundingClientRect() }));
+  const at = rows.findIndex(row => row.el === from);
+  const me = rows[at].box;
+  // The nearest line of themes in that direction, then the theme whose left edge is nearest.
+  const line = down =>
+    rows
+      .filter(row => (down ? row.box.top > me.top + 2 : row.box.top < me.top - 2))
+      .sort((a, b) => (down ? a.box.top - b.box.top : b.box.top - a.box.top) || Math.abs(a.box.left - me.left) - Math.abs(b.box.left - me.left))[0];
+  const next = { ArrowLeft: rows[at - 1], ArrowRight: rows[at + 1], Home: rows[0], End: rows.at(-1), ArrowUp: line(false), ArrowDown: line(true) }[event.key]?.el;
+  if (!next) return;
+  setLook({ theme: next.dataset.lookTheme });
+  next.focus({ preventScroll: true });
+  next.scrollIntoView({ block: 'nearest' });
+}
+
 renderLook();
+const lookBox = document.querySelector('#look');
+lookBox.querySelector('.look__list').addEventListener('keydown', lookArrow);
+lookBox.addEventListener('click', event => {
+  const button = event.target.closest('[data-look-theme], [data-look-size]');
+  if (button) setLook(button.dataset.lookTheme ? { theme: button.dataset.lookTheme } : { size: button.dataset.lookSize });
+});
+// The list is longer than a low window: it opens at the theme of the choice.
+lookBox.addEventListener('toggle', event => {
+  if (event.newState === 'open') lookBox.querySelector('.look__theme[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
+});
+systemDark.addEventListener('change', updateLook);
 
 // ---------- rendering ----------
 
