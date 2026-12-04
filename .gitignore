@@ -18,3 +18,6 @@ node_modules/
 
 # Copies of sot_pages pages; "pnpm copy-page --force" makes them again
 /sot-copies/
+
+# Lit SSR cache of each page build (webpack.config.js)
+/.cache/

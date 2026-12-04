@@ -45,4 +45,17 @@ if (isDev) {
   config.devServer.proxy = base.devServer.proxy.map(entry => ({ ...entry, target: `https://www.${brand.toLowerCase()}.com` }));
 }
 
+// sot_pages' LitSsrPlugin puts its cache at node_modules/.cache/lit-ssr/<page
+// path from the clone>. A sandbox page is outside the clone, so that path goes
+// up into the clone root and leaves an untracked folder there. Put the cache in
+// the sandbox. The plugin sets outputPath in apply() and reads it later.
+const litSsr = config.plugins.find(plugin => plugin.constructor.name === 'LitSsrPlugin');
+if (litSsr) {
+  const apply = litSsr.apply.bind(litSsr);
+  litSsr.apply = compiler => {
+    apply(compiler);
+    litSsr.outputPath = path.join(env.ROOT, '.cache/lit-ssr', path.relative(env.ROOT, page));
+  };
+}
+
 module.exports = config;
